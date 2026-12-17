@@ -29,7 +29,7 @@ Accuracy is on the full test/validation sets (10,000 CIFAR-10 images, 872 SST-2 
   - softmax, with optional causal mask.
 - **Attention matmuls (Q·Kᵀ, A·V) read their second operand straight from the activation buffer**, with optional transpose, so they don't go back through the CPU.
 - **256-bit instructions with 5 opcodes:** MATMUL, LN, SM, SYNC and HALT. A whole model is a single program in the instruction memory.
-- **The ARM A53** loads the buffers over AXI, starts runs over GPIO and reads results back. It runs a small bare-metal server that the laptop talks to over UART.
+- **The ARM A53** loads the buffers over AXI, starts runs over GPIO and reads results back. It runs small bare-metal firmware that the laptop talks to over UART.
 
 Per-module details, with state machines and cycle counts, are in [docs/modules.md](docs/modules.md).
 
@@ -54,7 +54,7 @@ Per-module details, with state machines and cycle counts, are in [docs/modules.m
 | `project_coop.srcs/sim_1/new/` | Testbenches |
 | `project_coop.srcs/sources_1/bd/` | Block design (PS, AXI BRAM controllers, GPIO) |
 | `system_wrapper.xsa` | Exported hardware, including the bitstream |
-| `platform/`, `accel_app/` | Vitis platform and the bare-metal UART server (`accel_app/src/accel_server.c`) |
+| `platform/`, `accel_app/` | Vitis platform and the bare-metal firmware (`accel_app/src/accel_server.c`) |
 | `golden/` | Bit-exact Python model and test generator ([golden/README.md](golden/README.md)) |
 | `model/host.py` | Laptop side of the UART protocol |
 | `model/quant_utils.py`, `model/fakequant_utils.py` | Shared quantization helpers |
@@ -70,7 +70,7 @@ Per-module details, with state machines and cycle counts, are in [docs/modules.m
 - Vitis 2026.1, to build `accel_app` and program the board;
 - Python with PyTorch, torchvision, transformers, datasets and pyserial.
 
-**1. Program the board** from Vitis (Run on `accel_app`). The server prints `READY` once it's up.
+**1. Program the board** from Vitis (Run on `accel_app`). The firmware prints `READY` once it's up.
 
 **2. Check the link:**
 
@@ -96,7 +96,7 @@ python demo_setup_bert.py COM4 --count 872 --golden
 
 Replace `COM4` with your board's serial port.
 
-The scripts wait for the server's `READY` line, which is printed only once, at boot. Add `--no-ready` to every run after the first one.
+The scripts wait for the firmware's `READY` line, which is printed only once, at boot. Add `--no-ready` to every run after the first one.
 
 **Rebuilding the programs** after changing a model:
 
