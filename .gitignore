@@ -1,0 +1,45 @@
+# Vivado generated
+*.cache/
+*.runs/
+*.gen/
+*.sim/
+*.hw/
+*.ip_user_files/
+.Xil/
+*.jou
+*.log
+*.str
+*.backup.*
+.rigel_lopper/
+project_coop.srcs/utils_1/
+
+# Vitis generated
+_ide/logs/
+_ide/.wsdata/
+.vitisWorkspace.json
+**/build/
+platform/export/
+platform/logs/
+*.o
+*.d
+*.lock
+.compile_commands/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Datasets and training output
+model/cct/data/
+model/cct/output/
+
+# Vitis platform output, regenerated from system_wrapper.xsa
+platform/hw/
+platform/psu_cortexa53_0/
+platform/zynqmp_fsbl/
+platform/resources/
+accel_app/_ide/bitstream/
+accel_app/_ide/psinit/
+accel_app/compile_commands.json
+accel_app/src/compile_commands.json

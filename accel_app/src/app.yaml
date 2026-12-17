@@ -1,0 +1,4 @@
+domain_path: C:/Users/rkupt/project_coop/platform/export/platform/sw/standalone_psu_cortexa53_0
+app_src_dir: C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\lib\sw_apps\hello_world
+template: hello_world
+lang: c
